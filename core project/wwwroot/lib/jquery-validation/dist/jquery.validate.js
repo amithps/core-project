@@ -684,6 +684,11 @@ $.extend( $.validator, {
 		},
 
 		clean: function( selector ) {
+			// Ensure selector is always interpreted safely as a CSS selector within the form, not HTML
+			if (typeof selector === 'string') {
+				// Prevent jQuery from interpreting a string like "<div>..." as executable HTML
+				return $(this.currentForm).find(selector)[0];
+			}
 			return $( selector )[ 0 ];
 		},
 
